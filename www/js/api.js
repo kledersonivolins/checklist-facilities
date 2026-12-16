@@ -127,9 +127,15 @@ async function refreshPending() {
 export async function discardRejected(key) { await idb.del('outbox', key); await refreshPending(); }
 
 let syncPromise = null;
+let syncAgain = false;
 export function sync() {
   if (!state.me?.user) return Promise.resolve();
-  return (syncPromise ||= doSync().finally(() => { syncPromise = null; }));
+  // Marcação feita durante um envio em andamento entra na mesma rodada, sem esperar 30 s.
+  if (syncPromise) { syncAgain = true; return syncPromise; }
+  syncPromise = (async () => {
+    do { syncAgain = false; await doSync(); } while (syncAgain && state.online);
+  })().finally(() => { syncPromise = null; });
+  return syncPromise;
 }
 async function doSync() {
   const entries = await outboxEntries();

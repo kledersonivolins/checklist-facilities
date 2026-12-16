@@ -152,4 +152,12 @@ export async function render(el, ctx) {
   }
 
   await draw();
+
+  // Quando a fila termina de enviar, atualiza os selos "a enviar" desta sala.
+  let lastPending = api.state.pending;
+  const off = api.onChange((s) => {
+    if (!location.hash.startsWith(`#/room/${room.id}`)) { off(); return; }
+    if (!s.syncing && s.pending < lastPending) draw().catch(() => {});
+    lastPending = s.pending;
+  });
 }
