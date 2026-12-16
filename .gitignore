@@ -1,0 +1,12 @@
+node_modules/
+tests/e2e/out/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/public/
+*.keystore
+*.jks
+keystore.properties
+dist/
+.env

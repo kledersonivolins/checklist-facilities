@@ -1,0 +1,29 @@
+{
+  "name": "checklist-facilities",
+  "version": "1.0.0",
+  "description": "SaaS de checklist de limpeza e manutenção (web + Android)",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --directory www",
+    "test:sql": "tests/sql/run.sh",
+    "test:e2e": "node tests/e2e/flow.test.js http://localhost:8080/",
+    "cap:sync": "npx cap sync android",
+    "apk": "npx cap sync android && cd android && ./gradlew assembleDebug",
+    "aab": "npx cap sync android && cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "exceljs": "^4.4.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  },
+  "private": true
+}
