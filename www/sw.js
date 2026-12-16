@@ -1,6 +1,6 @@
 // Service worker: guarda o app no aparelho para abrir sem internet (versão web/PWA).
 // Dados e fotos ficam no IndexedDB (fila offline); aqui só os arquivos do app.
-const VERSION = 'cf-v1';
+const VERSION = 'cf-v2';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest', 'img/icon.svg', 'img/icon-192.png',
   'js/app.js', 'js/api.js', 'js/config.js', 'js/util.js', 'js/idb.js', 'js/logic.js', 'js/photo.js', 'js/signature.js', 'js/export.js',
